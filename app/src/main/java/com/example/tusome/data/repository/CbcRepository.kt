@@ -1,7 +1,16 @@
 package com.example.tusome.data.repository
 
 import com.example.tusome.R
-import com.example.tusome.data.model.*
+import com.example.tusome.data.curriculum.CurriculumCatalog
+import com.example.tusome.data.curriculum.buildStrands
+import com.example.tusome.data.curriculum.toLearningArea
+import com.example.tusome.data.model.AssessmentRubric
+import com.example.tusome.data.model.CoreCompetency
+import com.example.tusome.data.model.GradeLevel
+import com.example.tusome.data.model.LearnerProfile
+import com.example.tusome.data.model.LearningArea
+import com.example.tusome.data.model.PerformanceLevel
+import com.example.tusome.data.model.Strand
 
 object CbcRepository {
 
@@ -18,284 +27,80 @@ object CbcRepository {
         parentGuardianContact = "+254 712 345 678"
     )
 
-    fun getLearningAreas(grade: GradeLevel): List<LearningArea> {
-        return listOf(
-            LearningArea(
-                id = "agri_nutr",
-                title = "Agriculture & Nutrition",
-                kiswahiliTitle = "Kilimo na Lishe",
-                code = "AGN4",
-                gradeLevel = grade,
-                strandsCount = 4,
-                subStrandsCount = 12,
-                progressPercent = 75,
-                iconResId = R.drawable.ic_leaf,
-                bgColorHex = "#F1F8E9",
-                iconColorHex = "#558B2F"
-            ),
-            LearningArea(
-                id = "math_act",
-                title = "Mathematics Activities",
-                kiswahiliTitle = "Shughuli za Hisabati",
-                code = "MTH4",
-                gradeLevel = grade,
-                strandsCount = 5,
-                subStrandsCount = 15,
-                progressPercent = 82,
-                iconResId = R.drawable.ic_award,
-                bgColorHex = "#E8F5E9",
-                iconColorHex = "#2E7D32"
-            ),
-            LearningArea(
-                id = "sci_tech",
-                title = "Science & Technology",
-                kiswahiliTitle = "Sayansi na Teknolojia",
-                code = "SCT4",
-                gradeLevel = grade,
-                strandsCount = 4,
-                subStrandsCount = 10,
-                progressPercent = 60,
-                iconResId = R.drawable.ic_psychology,
-                bgColorHex = "#FFF3E0",
-                iconColorHex = "#EF6C00"
-            ),
-            LearningArea(
-                id = "eng_lang",
-                title = "English Language",
-                kiswahiliTitle = "Lugha ya Kiingereza",
-                code = "ENG4",
-                gradeLevel = grade,
-                strandsCount = 6,
-                subStrandsCount = 18,
-                progressPercent = 90,
-                iconResId = R.drawable.ic_book,
-                bgColorHex = "#E1F5FE",
-                iconColorHex = "#0288D1"
-            ),
-            LearningArea(
-                id = "kisw_lugh",
-                title = "Kiswahili Lugha",
-                kiswahiliTitle = "Kiswahili na Sanaa ya Lugha",
-                code = "KIS4",
-                gradeLevel = grade,
-                strandsCount = 5,
-                subStrandsCount = 14,
-                progressPercent = 85,
-                iconResId = R.drawable.ic_school,
-                bgColorHex = "#E0F2F1",
-                iconColorHex = "#00695C"
-            ),
-            LearningArea(
-                id = "creative_arts",
-                title = "Creative Arts & PHE",
-                kiswahiliTitle = "Sanaa za Ubunifu na Elimu ya Mwili",
-                code = "CAP4",
-                gradeLevel = grade,
-                strandsCount = 4,
-                subStrandsCount = 11,
-                progressPercent = 70,
-                iconResId = R.drawable.ic_star,
-                bgColorHex = "#F3E5F5",
-                iconColorHex = "#7B1FA2"
-            )
-        )
-    }
+    private data class LearnerAssessment(val level: PerformanceLevel, val comment: String)
 
-    fun getStrandsForArea(learningAreaId: String): List<Strand> {
-        return when (learningAreaId) {
-            "agri_nutr" -> listOf(
-                Strand(
-                    id = "agri_s1",
-                    learningAreaId = "agri_nutr",
-                    strandNumber = 1,
-                    title = "Conserving Our Environment",
-                    description = "Methods of soil conservation, water retention techniques, and soil preparation for kitchen gardens in Kenyan schools.",
-                    coreCompetencies = listOf("Critical Thinking", "Environmental Citizenship", "Digital Literacy"),
-                    subStrands = listOf(
-                        SubStrand(
-                            id = "agri_s1_sub1",
-                            strandId = "agri_s1",
-                            subStrandNumber = "1.1",
-                            title = "Soil Erosion Control Methods",
-                            specificLearningOutcomes = listOf(
-                                "Identify common types of soil erosion in the local school environment.",
-                                "Construct simple terracing or mulch beds using locally available materials.",
-                                "Appreciate the importance of soil protection for food security in Kenya."
-                            ),
-                            keyInquiryQuestions = listOf(
-                                "How does running water wash away fertile topsoil in our school farm?",
-                                "What natural materials can we use to build mulch covers?"
-                            ),
-                            suggestedExperiences = listOf(
-                                "Learners walk around the school compound to observe erosion gullies after rainfall.",
-                                "In small collaborative groups, learners build mini-check dams using stones and dry grasses."
-                            ),
-                            digitalTaskPrompt = "Record a short 1-minute video demonstration explaining how grass strips prevent soil erosion.",
-                            rubric = AssessmentRubric(
-                                id = "rub_agri_1",
-                                subStrandId = "agri_s1_sub1",
-                                criteria = "Ability to identify soil erosion and construct effective erosion barriers using local materials.",
-                                exceedsDescription = "Accurately identifies all 3 types of erosion, constructs neat check dams independently, and explains soil moisture retention clearly.",
-                                meetsDescription = "Correctly identifies soil erosion, constructs functional grass strips/check dams with minimal guidance.",
-                                approachesDescription = "Identifies soil erosion with teacher assistance, requires help to build erosion barriers.",
-                                belowDescription = "Struggles to identify erosion types and requires constant support during soil conservation activities.",
-                                learnerLevel = PerformanceLevel.EXCEEDS,
-                                teacherComment = "Amani demonstrated exemplary leadership during the school garden practical exercise!"
-                            )
-                        ),
-                        SubStrand(
-                            id = "agri_s1_sub2",
-                            strandId = "agri_s1",
-                            subStrandNumber = "1.2",
-                            title = "Compost Manure Preparation",
-                            specificLearningOutcomes = listOf(
-                                "Distinguish organic waste from inorganic waste materials.",
-                                "Prepare a simple compost pit or heap using kitchen waste and dry leaves.",
-                                "Practice safety precautions when handling farm tools."
-                            ),
-                            keyInquiryQuestions = listOf(
-                                "Why do kitchen wastes turn into fertile soil over time?",
-                                "Which items should NEVER be thrown into a compost heap?"
-                            ),
-                            suggestedExperiences = listOf(
-                                "Learners sort school lunchroom peels into organic bin.",
-                                "Learners layer green leaves, dry grass, and wood ash in a 1m x 1m compost pit."
-                            ),
-                            digitalTaskPrompt = "Take photographs of your 3 compost pit layers and upload to your CBC digital portfolio.",
-                            rubric = AssessmentRubric(
-                                id = "rub_agri_2",
-                                subStrandId = "agri_s1_sub2",
-                                criteria = "Correct sorting of organic waste and execution of compost pit layering techniques.",
-                                exceedsDescription = "Flawlessly sorts organic materials, explains nitrogen/carbon ratios in compost layering, and strictly observes tool safety.",
-                                meetsDescription = "Accurately sorts organic waste and layers compost pit correctly.",
-                                approachesDescription = "Sorts most waste correctly; needs guidance on proper compost layering sequence.",
-                                belowDescription = "Inaccurately classifies waste; struggles with compost pit preparation.",
-                                learnerLevel = PerformanceLevel.MEETS,
-                                teacherComment = "Good understanding of organic decomposition. Keep up the active participation."
-                            )
-                        )
-                    )
-                ),
-                Strand(
-                    id = "agri_s2",
-                    learningAreaId = "agri_nutr",
-                    strandNumber = 2,
-                    title = "Food Production Processes",
-                    description = "Vegetable crop establishment, nursery management, transplanting, and organic pest control.",
-                    coreCompetencies = listOf("Creativity and Imagination", "Self-efficacy", "Problem Solving"),
-                    subStrands = listOf(
-                        SubStrand(
-                            id = "agri_s2_sub1",
-                            strandId = "agri_s2",
-                            subStrandNumber = "2.1",
-                            title = "Container Gardening for Vegetables",
-                            specificLearningOutcomes = listOf(
-                                "Select suitable recycled containers (sacks, plastic tins, tires) for growing vegetables.",
-                                "Plant sukuma wiki (kale) or spinach seedlings in container gardens.",
-                                "Demonstrate regular watering and caring for growing crops."
-                            ),
-                            keyInquiryQuestions = listOf(
-                                "How can urban families without big farms grow fresh indigenous vegetables?",
-                                "Why is container gardening sustainable and eco-friendly?"
-                            ),
-                            suggestedExperiences = listOf(
-                                "Learners bring discarded sugar sacks or plastic tubs from home.",
-                                "Learners fill containers with compost soil mixture and transplant kale seedlings."
-                            ),
-                            digitalTaskPrompt = "Create a weekly growth chart showing seedling height measurements in centimeters.",
-                            rubric = AssessmentRubric(
-                                id = "rub_agri_3",
-                                subStrandId = "agri_s2_sub1",
-                                criteria = "Resourcefulness in sourcing containers and care for container-grown vegetable crops.",
-                                exceedsDescription = "Designs creative multi-story sack gardens, maintains healthiest crops with complete logbook.",
-                                meetsDescription = "Successfully prepares container garden and waters crops consistently.",
-                                approachesDescription = "Prepares container garden with guidance; occasionally forgets watering schedule.",
-                                belowDescription = "Requires continuous supervision to plant and maintain container crops.",
-                                learnerLevel = PerformanceLevel.EXCEEDS,
-                                teacherComment = "Excellent innovation with multi-story sack gardens!"
-                            )
-                        )
-                    )
-                )
-            )
-            "math_act" -> listOf(
-                Strand(
-                    id = "mth_s1",
-                    learningAreaId = "math_act",
-                    strandNumber = 1,
-                    title = "Numbers & Operations",
-                    description = "Place value up to 10,000, addition, subtraction, multiplication as repeated addition, and fractions.",
-                    coreCompetencies = listOf("Critical Thinking", "Learning to Learn", "Digital Literacy"),
-                    subStrands = listOf(
-                        SubStrand(
-                            id = "mth_s1_sub1",
-                            strandId = "mth_s1",
-                            subStrandNumber = "1.1",
-                            title = "Place Value of Digits up to 10,000",
-                            specificLearningOutcomes = listOf(
-                                "Read and write numbers up to 10,000 in symbols and words.",
-                                "Represent place values (Thousands, Hundreds, Tens, Ones) using abacus or place value charts."
-                            ),
-                            keyInquiryQuestions = listOf(
-                                "How does changing a digit's position alter its total value in money transactions?"
-                            ),
-                            suggestedExperiences = listOf(
-                                "Learners use bottle caps (chapas) grouped in 10s and 100s to count school tree saplings."
-                            ),
-                            digitalTaskPrompt = "Solve the interactive digital place value quiz on the tablet.",
-                            rubric = AssessmentRubric(
-                                id = "rub_mth_1",
-                                subStrandId = "mth_s1_sub1",
-                                criteria = "Accuracy in place value identification and representation on abacus.",
-                                exceedsDescription = "Solves complex place value word problems with 100% accuracy and assists peers.",
-                                meetsDescription = "Correctly identifies place value up to 10,000 in standard format.",
-                                approachesDescription = "Makes minor errors in place value above 1,000.",
-                                belowDescription = "Struggles with place value concept beyond Hundreds.",
-                                learnerLevel = PerformanceLevel.MEETS,
-                                teacherComment = "Solid grasp of number concepts up to 10,000."
-                            )
-                        )
-                    )
-                )
-            )
-            else -> listOf(
-                Strand(
-                    id = "gen_s1",
-                    learningAreaId = learningAreaId,
-                    strandNumber = 1,
-                    title = "General CBC Competency Strand",
-                    description = "Core learning outcomes and values integration according to KICD Kenya framework.",
-                    coreCompetencies = listOf("Communication", "Collaboration", "Citizenship"),
-                    subStrands = listOf(
-                        SubStrand(
-                            id = "gen_s1_sub1",
-                            strandId = "gen_s1",
-                            subStrandNumber = "1.1",
-                            title = "Core Knowledge & Practical Application",
-                            specificLearningOutcomes = listOf(
-                                "Demonstrate understanding of key concepts.",
-                                "Apply learned concepts in daily living."
-                            ),
-                            keyInquiryQuestions = listOf("How does this strand help in community building?"),
-                            suggestedExperiences = listOf("Group inquiry and interactive poster creation."),
-                            digitalTaskPrompt = "Upload summary project work.",
-                            rubric = AssessmentRubric(
-                                id = "rub_gen_1",
-                                subStrandId = "gen_s1_sub1",
-                                criteria = "Mastery of strand objectives.",
-                                exceedsDescription = "Demonstrates complete mastery and creative application.",
-                                meetsDescription = "Meets all required learning outcomes.",
-                                approachesDescription = "Requires minor reinforcement.",
-                                belowDescription = "Needs structured intervention.",
-                                learnerLevel = PerformanceLevel.MEETS,
-                                teacherComment = "Satisfactory progress."
-                            )
-                        )
-                    )
+    /**
+     * Formative assessments already recorded for this learner. Sub-strands that are not listed here
+     * are still "not yet assessed", so the assessments screen only shows work the teacher has marked.
+     */
+    private val learnerAssessments = mapOf(
+        "g4_agriculture_s1_1" to LearnerAssessment(
+            PerformanceLevel.EXCEEDS,
+            "Amani demonstrated exemplary leadership during the school garden practical exercise!"
+        ),
+        "g4_agriculture_s1_2" to LearnerAssessment(
+            PerformanceLevel.MEETS,
+            "Good understanding of organic decomposition. Keep up the active participation."
+        ),
+        "g4_agriculture_s2_1" to LearnerAssessment(
+            PerformanceLevel.EXCEEDS,
+            "Excellent innovation with multi-story sack gardens!"
+        ),
+        "g4_mathematics_s1_1" to LearnerAssessment(
+            PerformanceLevel.MEETS,
+            "Solid grasp of number concepts up to 100,000."
+        ),
+        "g4_english_s2_1" to LearnerAssessment(
+            PerformanceLevel.MEETS,
+            "Reads the passage fluently and answers inferential questions with little support."
+        ),
+        "g4_science_technology_s1_1" to LearnerAssessment(
+            PerformanceLevel.APPROACHES,
+            "Needs more practice labelling the parts of a plant during practical lessons."
+        )
+    )
+
+    /** Learning areas, strands and sub-strands prescribed for [grade]. */
+    fun getLearningAreas(grade: GradeLevel): List<LearningArea> =
+        CurriculumCatalog.areasFor(grade).map { spec ->
+            val strands = spec.buildStrands(grade)
+            val totalSubStrands = strands.sumOf { it.subStrands.size }
+            val assessed = strands.sumOf { strand ->
+                strand.subStrands.count { learnerAssessments.containsKey(it.id) }
+            }
+            val progress = if (grade == learnerProfile.currentGrade && totalSubStrands > 0) {
+                assessed * 100 / totalSubStrands
+            } else {
+                0
+            }
+            spec.toLearningArea(grade, strands, progress)
+        }
+
+    /** Strands and sub-strands of one learning area for the given grade. */
+    fun getStrandsForArea(grade: GradeLevel, learningAreaId: String): List<Strand> =
+        CurriculumCatalog.area(grade, learningAreaId)
+            ?.buildStrands(grade)
+            ?.map { it.withLearnerAssessment() }
+            .orEmpty()
+
+    fun getAllRubrics(): List<AssessmentRubric> =
+        getLearningAreas(learnerProfile.currentGrade).flatMap { area ->
+            getStrandsForArea(learnerProfile.currentGrade, area.id).flatMap { strand ->
+                strand.subStrands.map { it.rubric }
+            }
+        }.filter { it.learnerLevel != null }
+
+    private fun Strand.withLearnerAssessment(): Strand = copy(
+        subStrands = subStrands.map { sub ->
+            val assessment = learnerAssessments[sub.id] ?: return@map sub
+            sub.copy(
+                rubric = sub.rubric.copy(
+                    learnerLevel = assessment.level,
+                    teacherComment = assessment.comment
                 )
             )
         }
-    }
+    )
 
     fun getCoreCompetencies(): List<CoreCompetency> {
         return listOf(
@@ -363,13 +168,5 @@ object CbcRepository {
                 iconResId = R.drawable.ic_award
             )
         )
-    }
-
-    fun getAllRubrics(): List<AssessmentRubric> {
-        return getLearningAreas(GradeLevel.GRADE_4).flatMap { area ->
-            getStrandsForArea(area.id).flatMap { strand ->
-                strand.subStrands.map { it.rubric }
-            }
-        }
     }
 }

@@ -1,6 +1,5 @@
 package com.example.tusome.ui.fragments
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -27,16 +26,18 @@ class StrandsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val rvStrandsList: RecyclerView = view.findViewById(R.id.rvStrandsList)
-        val strands = CbcRepository.getStrandsForArea("agri_nutr")
+        val grade = CbcRepository.learnerProfile.currentGrade
+        val strands = CbcRepository.getStrandsForArea(grade, LEARNING_AREA_ID)
 
         val adapter = StrandAdapter(strands) { strand ->
-            val intent = Intent(requireContext(), StrandDetailActivity::class.java).apply {
-                putExtra("STRAND_ID", strand.id)
-            }
-            startActivity(intent)
+            startActivity(StrandDetailActivity.intent(requireContext(), grade, LEARNING_AREA_ID, strand.id))
         }
 
         rvStrandsList.layoutManager = LinearLayoutManager(requireContext())
         rvStrandsList.adapter = adapter
+    }
+
+    private companion object {
+        const val LEARNING_AREA_ID = "agriculture"
     }
 }

@@ -209,10 +209,11 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/tvLearningAreasHeader"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Grade 4 Learning Areas"
+                android:text="Learning Areas"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -223,7 +224,7 @@
                 android:layout_height="wrap_content"
                 android:clickable="true"
                 android:focusable="true"
-                android:text="View All (6)"
+                android:text="View All"
                 android:textColor="@color/primary_green"
                 android:textSize="13sp"
                 android:textStyle="bold" />
